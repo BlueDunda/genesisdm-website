@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What's New — GenesisDM: Fantasy Assistant</title>
-<meta name="description" content="What's in the GenesisDM v0.1.6 line (0.1.6 → 0.1.6.3): no trial clock, a launch roughly five times faster, an updater that finishes, Ollama setup that recovers, export destinations, NPC scene tagging — and the Campaign Crafter's return in v0.2 on Saturday, December 12, 2026.">
+<title>What's New — GenesisDM: Fantasy Assistant v0.2.0</title>
+<meta name="description" content="What's in GenesisDM v0.2.0 (December 12, 2026): the Campaign Crafter is back and unlocked, per-campaign storyboards with a ledger, aliases and merging, GM-only secrets and player handouts, Obsidian round-trip import with conflict review, a field-tested Combat tracker, and split DM Screen / Crafter / Vault sync scopes.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%231a1f27'/%3E%3Cpath d='M25.5 9.5c3.6 0 6.5 2.9 6.5 6.5 0 3-2 5.5-4.7 6.3.6-1 1-2.2 1-3.5 0-3.6-2.9-6.5-6.5-6.5-.7 0-1.4.1-2 .3 1.2-1.9 3.3-3.1 5.7-3.1z' fill='%23e0b862'/%3E%3Ccircle cx='21' cy='21' r='1.3' fill='%236fbba5'/%3E%3Ccircle cx='18.4' cy='24.6' r='1.05' fill='%236fbba5'/%3E%3Ccircle cx='16.6' cy='28.6' r='0.85' fill='%236fbba5'/%3E%3Cpath d='M24 30.5v9.3c-2.7-2-6.8-2.7-10-2.3V28c3.2-.5 7.3.2 10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M24 30.5v9.3c2.7-2 6.8-2.7 10-2.3V28c-3.2-.5-7.3.2-10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -149,30 +149,114 @@
       <a class="active" href="whatsnew.html">What's New</a>
       <a href="faq.html">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download v0.1.6 Preview</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2</a>
   </div>
 </header>
 
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">v0.1.6 Release Notes</div>
+    <div class="eyebrow">v0.2.0 Release Notes</div>
     <h1>What's New in GenesisDM</h1>
-    <p class="lede">Everything in the v0.1.6 line, as delivered in this preview build: settings fixes, an updater that finishes, Ollama setup that recovers, export destinations, NPC scene tagging, a launch that is roughly five times faster — and no trial clock. The Campaign Crafter arrives in <strong>v0.2</strong> on Saturday, December 12, 2026.</p>
+    <p class="lede">The Campaign Crafter is back and unlocked, and it is now part of the same product as the live DM Screen. v0.2.0 adds per-campaign storyboards with a searchable ledger and explicit card placement, aliases and merging, GM-only secrets with player-safe handouts, Obsidian round-trip import with conflict review, a field-tested Combat tracker, a Narrative tab that fits 1280&times;720, native 125% Windows scaling, and split DM Screen / Crafter / Vault sync scopes.</p>
   </div>
 
   <div class="version-header">
-    <div class="tag">v0.1.6 <small>— December 2026 preview build (0.1.6 → 0.1.6.3)</small></div>
-    <span class="btn btn-sm btn-primary" style="flex:none; margin-left:auto; font-size:0.8rem;">Windows preview download</span>
+    <div class="tag">v0.2.0 <small>&mdash; Saturday, December 12, 2026 &middot; public release build</small></div>
+    <span class="btn btn-sm btn-primary" style="flex:none; margin-left:auto; font-size:0.8rem;">Windows download</span>
   </div>
 
   <div class="note">
-    <strong>About this build:</strong> a temporary preview of the v0.1.6 line. Everything runs locally on your machine — no cloud API, no subscription, no data leaving your PC. The Campaign Crafter tab is greyed out here; it arrives in v0.2 on Saturday, December 12, 2026. <a href="faq.html">See the FAQ</a> for system requirements and setup details.
+    <strong>About this build:</strong> the public <strong>v0.2.0</strong> release. Everything runs locally on your machine &mdash; no cloud API, no subscription, no data leaving your PC. The Campaign Crafter is unlocked and joined to the DM Screen. The earlier private 0.2.0 test cut is superseded and was never published.
+    <br><br>
+    <strong>Upgrading an existing install:</strong> sync is now split into <strong>DM Screen</strong>, <strong>Crafter</strong>, and <strong>Obsidian vault</strong> scopes. The first sync after upgrading reconciles the old combined workspace once, then uses the new scopes. Your sync server does not need updating for v0.2.0 &mdash; it only needs to accept the <code>screen</code> and <code>crafter</code> workspaces, which the current one already does. Keep every device on the same app version, since the client-side sync engine changed. <a href="faq.html">See the FAQ</a> for system requirements and setup details.
   </div>
+
+  <div class="changeset">
+    <h2>Campaign Crafter Returns <span class="badge">New</span></h2>
+    <p style="color:var(--muted); font-size:0.92rem; margin:0 0 0.5em;">Narrate a scene and the Crafter pulls out the NPCs, places, factions, creatures and items you mentioned, each tagged with why it matters. Nothing joins your campaign until you confirm it, and the board stays arranged the way you left it.</p>
+    <ul>
+      <li><strong>Voice-driven extraction into a queue:</strong> every candidate waits for Confirm / Edit / Merge / Discard. Blank narration never calls the model.</li>
+      <li><strong>Storyboard ledger (C6):</strong> every confirmed entry as a sortable row under the canvas &mdash; search across name, type, description, role, tags and aliases; filter by type or tag; multi-select with <em>Remove Selected</em>; double-click a row to centre that card. Ctrl+wheel zooms the board 0.4&ndash;2.2 and a <strong>Fit</strong> button frames it.</li>
+      <li><strong>Explicit placement:</strong> cards you drag stay where you put them, including exactly at the origin. Unplaced cards get a slot computed on each redraw, and a redraw no longer writes coordinates back onto the entity.</li>
+      <li><strong>Labelled connections:</strong> <em>Connections</em> in the profile panel lets you say why two entries relate, and the sentence is drawn on the connector line. Shared tags keep drawing their own automatic lines.</li>
+      <li><strong>Aliases (C5):</strong> an entry carries the other names it goes by. Dedupe, relationship lines, ledger search and exported wikilinks all resolve them, so one character stays one entry and Obsidian stops growing orphan pages.</li>
+      <li><strong>Merge into X (C5):</strong> fold a look-alike candidate into the confirmed entry &mdash; suggestions first, the candidate's name becomes an alias, only blank description/role gets filled, tags are unioned. Still your decision, never automatic.</li>
+      <li><strong>GM-only secrets and player handouts (C7):</strong> a Secret field that never reaches a handout, plus a <em>Player Handouts</em> export that writes player-safe copies and a &ldquo;What the party knows&rdquo; index. Handouts render from a fixed allowlist of fields, so <code>why</code>, <code>secret</code> and the source narration cannot leak.</li>
+    </ul>
+  </div>
+
+  <div class="changeset">
+    <h2>One Campaign, Locked In <span class="tag-dot new">Improvement</span></h2>
+    <ul>
+      <li>The Crafter's storyboard, <strong>Import from Vault</strong>, <strong>Export to Vault</strong> and <strong>Player Handouts</strong> all use the same locked campaign &mdash; the old second vault-campaign dropdown is gone.</li>
+      <li><strong>Save &amp; Switch&hellip;</strong> saves the board, optionally exports it first, then locks another campaign. A failed export stops the switch.</li>
+      <li><strong>+ New&hellip; &rarr; One-Shot</strong> defaults its parent to the locked campaign, with a standalone override.</li>
+      <li>The extractor prompt is versioned (<code>crafter-extract-v2</code>, printed in the prompt itself so a recorded extract is traceable) and tolerates what local models actually return &mdash; bare lists, wrong top-level keys, string tags, type synonyms, malformed entries.</li>
+    </ul>
+  </div>
+
+
+  <div class="changeset">
+    <h2>Combat Tracker, Field-Tested Revision <span class="tag-dot new">Improvement</span></h2>
+    <ul>
+      <li>Initiative runs <strong>highest-to-lowest</strong>, including saved encounters from older versions. A zero total means inactive, and Next Turn skips it.</li>
+      <li><strong>Leave Combat / Rejoin Combat</strong> keeps every field, condition and note while skipping the turn order.</li>
+      <li>Initiative bonuses from NPCs and templates are added to the entered roll, with the total shown in the table and the unapplied bonus shaded while the roll is blank.</li>
+      <li><strong>Max HP</strong> now sits before <strong>HP</strong>, with a +/&minus; calculator that accepts damage/heal math, inline Role and multi-select Conditions, and no separate CONDITIONS section.</li>
+      <li><strong>Set Turn Here</strong> makes the selected combatant current without reordering initiative (Daggerheart has the equivalent <strong>Set Spotlight Here</strong>), and the COMBATANT LOG sits beside the combat panel.</li>
+      <li><strong>Clear All</strong> confirms first, clears the active tracker for either system (including Daggerheart Fear), leaves the combatant log intact, and records one Undo step.</li>
+    </ul>
+  </div>
+
+  <div class="changeset">
+    <h2>Obsidian Round-Trip with Conflict Review <span class="badge">New</span></h2>
+    <ul>
+      <li>Re-importing a campaign's notes can now update existing entries: <strong>Fill blanks</strong> fills only empty description/why/secret, <strong>Overwrite</strong> replaces non-empty prose, and a per-field <code>old -&gt; new</code> preview shows exactly what changes. <strong>Leave unchanged</strong> remains the default.</li>
+      <li>Exports stamp a content fingerprint, and import blocks stale notes (the app changed since export), both-changed conflicts, and notes with no sync history from older versions or hand-authored notes (those stay fill-only).</li>
+      <li><strong>Review blocked conflicts&hellip;</strong> resolves stale/both-changed entries field by field (App vs Note, defaulting to App), then re-exports the resolved entry so both sides share a fresh baseline.</li>
+      <li>Aliases, tags and relations only ever grow in a normal import; explicit reconciliation is the only path that can replace them, and entry types and names are never changed there. The CLI exposes the same choice as <code>--update fill|overwrite</code>.</li>
+    </ul>
+  </div>
+
+
+  <div class="changeset">
+    <h2>Sync Scopes Split, and Sync Before You Play <span class="tag-dot new">Improvement</span></h2>
+    <ul>
+      <li><strong>DM Screen</strong>, <strong>Crafter</strong> and <strong>Obsidian vault</strong> are now independent toggles in Settings &rarr; Sync. DM Screen covers combat/clocks/map state, characters, NPCs, house rules, sessions and map/scene images; Crafter covers storyboards and run sheets.</li>
+      <li>Launch-time sync now finishes before the editable DM Screen opens, and a pulled <code>app_state.json</code> is reloaded into Combat, Clocks and Map before autosave can write the old state back. Prep a combat on the PC, sync, launch the laptop, and it opens on that prepared encounter.</li>
+      <li>If both machines changed the same file, <strong>Review conflicts&hellip;</strong> lets you keep both, keep the server copy, or use this device's copy, then syncs the result.</li>
+      <li><em>Server note:</em> no server upgrade is needed for v0.2.0 &mdash; any sync server that already accepts the <code>screen</code> and <code>crafter</code> workspaces works, and the split predates this build. A server still on the old single-workspace protocol must be updated.</li>
+    </ul>
+  </div>
+
+  <div class="changeset">
+    <h2>Layout: Narrative Fit, Grab-able Edges, Native 125% <span class="tag-dot new">Improvement</span></h2>
+    <ul>
+      <li>The <strong>Narrative</strong> tab is a 2&times;2 workspace that fits a 1280&times;720 window without vertical scrolling: transcript and manual override on the left, Suggested Scene, Active Scene and Session Recap on the right, both previews side by side at a compact 160px.</li>
+      <li>Every splitter reserves a 12px pointer target with a thin centred grip line that widens to the accent colour on hover &mdash; relief spacing instead of thick divider bars.</li>
+      <li>The packaged exe declares Per-Monitor-V2 DPI awareness and Qt passes fractional scales through, so Windows no longer bitmap-stretches the window on a 1920&times;1080 laptop at 125%.</li>
+      <li><strong>SESSION CAMPAIGN</strong> is a picker in the DM Tools top bar on every tab, mirrored into the Notes session log, recap filing, character-note exports, the window title, the local Player Display and the remote room bar. Clearing it is explicit &mdash; no campaign is guessed.</li>
+    </ul>
+  </div>
+
+  <div class="changeset">
+    <h2>Release Verification <span class="tag-dot new">Verified</span></h2>
+    <ul>
+      <li>Full test suite: <strong>1590 passed, 3 skipped</strong>; <code>ruff check src tests</code> clean.</li>
+      <li>Independent code review over <code>src/</code>, <code>tests/</code>, <code>scripts/</code> and <code>packaging/</code>: no critical or high-severity defects. Two medium hardening items (atomic saves, quieter exception handling) are recorded for the next maintenance pass.</li>
+      <li>Security pass (bandit + pip-audit + manual review): no critical findings. Remaining items are low/medium hardening plus two dependency advisories (orjson and chromadb), tracked for the next maintenance pass. Known-vulnerable dependency findings are down from 144 at the previous review to 8.</li>
+    </ul>
+  </div>
+
+  <div class="version-header" style="margin-top:3rem">
+    <div class="tag">Earlier: the v0.1.6 line <small>&mdash; preview builds, 0.1.6 to 0.1.6.3</small></div>
+  </div>
+
 
   <div class="changeset">
     <h2>No More Trial Clock <span class="badge">New</span></h2>
     <div class="version-header" style="margin-bottom:0.8rem">
-      <div class="tag">v0.1.6.3 <small>— the build you're downloading</small></div>
+      <div class="tag">v0.1.6.3 <small>&mdash; in the v0.1.6 line</small></div>
     </div>
     <ul>
       <li>The 30-day countdown is gone: no "Trial: N days left" label, no "ending soon" notice, and no lock screen that could stop the app from opening. GenesisDM just runs.</li>
@@ -222,8 +306,8 @@
   </div>
 
   <div class="changeset">
-    <h2>Campaign Crafter Returns <span class="tag-dot security">v0.2</span></h2>
-    <p style="color:var(--muted); font-size:0.92rem; margin:0 0 0.5em;">Narrate a scene and it pulls out the NPCs, places and items you mentioned, each tagged with why it matters. Nothing joins your campaign until you confirm it. Arrives in v0.2 on Saturday, December 12, 2026.</p>
+    <h2>Campaign Crafter: First Look <span class="tag-dot security">v0.1.6</span></h2>
+    <p style="color:var(--muted); font-size:0.92rem; margin:0 0 0.5em;">Narrate a scene and it pulls out the NPCs, places and items you mentioned, each tagged with why it matters. Nothing joins your campaign until you confirm it. Shipped in v0.2.0 on December 12, 2026 &mdash; see the release notes above for the full feature set.</p>
     <ul>
       <li>Voice-driven entity extraction into a queue you Confirm / Edit / Discard — nothing lands on your storyboard without you.</li>
       <li>A living storyboard that draws relationship lines between entities that share tags, with a ledger view and Ctrl+wheel zoom.</li>
@@ -327,21 +411,22 @@
       <li><strong>Custom asset uploads</strong> (your own art / music) aren't packaged yet — the tagging tool isn't in. The starter pack covers matching on first launch without one.</li>
       <li><strong>Full multi-phone voice</strong> (each player's own phone mic) is still blocked on one manual step — a TLS cert for secure browser mic access. Single-mic DM voice works today.</li>
       <li><strong>Notion note-sync</strong> is planned but not started. Obsidian vault connection works today.</li>
-      <li>Campaign Crafter is still finding its final shape — testers see it early, rough edges and all. Export is now working, but the UI is still evolving.</li>
+      <li><strong>Campaign Crafter polish continues</strong> — the board, ledger and import/export paths all shipped in v0.2.0, but expect refinements through the v0.2.1 line. Hosted-LLM support (no Ollama install) and the Campaign Advertise generator are queued there.</li>
     </ul>
   </div>
 
   <div style="text-align:center; border-top: 1px solid var(--line); padding-top: 2.5rem; margin-top: 1.5rem;">
-    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download v0.1.6 Preview</a>
+    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2</a>
     <br>
-    <span style="color:var(--muted); font-size:0.85rem; display:inline-block; margin-top:0.6rem;">Windows 10 / 11 · ~777 MB download · no trial clock · Campaign Crafter returns in v0.2 on Sat 12/12/26 · <a href="faq.html" style="color:inherit;text-decoration:underline;">Read the FAQ first →</a></span>
+    <span style="color:var(--muted); font-size:0.85rem; display:inline-block; margin-top:0.6rem;">Windows 10 / 11 · ~703 MB download · Campaign Crafter unlocked · released December 12, 2026 · <a href="faq.html" style="color:inherit;text-decoration:underline;">Read the FAQ first →</a></span>
   </div>
 </div>
 
 <footer>
+  <p class="footer-note"><strong>Ollama note:</strong> v0.2 uses a local Ollama install for LLM features. A hosted-LLM option is in the works for v0.2.1, so a future release can use those features without installing Ollama.</p>
   <a href="index.html">← Back to GenesisDM</a> &nbsp;·&nbsp;
   <a href="faq.html">FAQ</a> &nbsp;·&nbsp;
-  <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download the v0.1.6 Preview</a>
+  <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2</a>
 </footer>
 
 </body>

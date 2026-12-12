@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GenesisDM: Fantasy Assistant — The Future of DM Screens</title>
-<meta name="description" content="GenesisDM is a local-first Windows DM assistant for voice-driven scenes, campaign tools, and Obsidian notes. Ollama must be installed separately for local AI features; setup and privacy details are disclosed up front.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%231a1f27'/%3E%3Cpath d='M25.5 9.5c3.6 0 6.5 2.9 6.5 6.5 0 3-2 5.5-4.7 6.3.6-1 1-2.2 1-3.5 0-3.6-2.9-6.5-6.5-6.5-.7 0-1.4.1-2 .3 1.2-1.9 3.3-3.1 5.7-3.1z' fill='%23e0b862'/%3E%3Ccircle cx='21' cy='21' r='1.3' fill='%236fbba5'/%3E%3Ccircle cx='18.4' cy='24.6' r='1.05' fill='%236fbba5'/%3E%3Ccircle cx='16.6' cy='28.6' r='0.85' fill='%236fbba5'/%3E%3Cpath d='M24 30.5v9.3c-2.7-2-6.8-2.7-10-2.3V28c3.2-.5 7.3.2 10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M24 30.5v9.3c2.7-2 6.8-2.7 10-2.3V28c-3.2-.5-7.3.2-10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>GenesisDM v0.2 — Campaign Crafter + DM Screen</title>
+<meta name="description" content="GenesisDM v0.2 unites a voice-first Campaign Crafter with a complete live DM Screen: narrative, combat, clocks, notes, player display, and local AI. Releases Saturday, December 12, 2026.">
+<link rel="icon" type="image/png" href="assets/img/genesisdm-logo.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="index.css">
 </head>
@@ -25,267 +25,213 @@
       </svg>
       <span class="brand-text"><span class="name">GenesisDM</span><span class="tagline">Fantasy Assistant</span></span>
     </a>
-    <nav class="links">
-      <a href="#pitch">How it Works</a>
-      <a href="#features">DM Screen</a>
+    <nav class="links" aria-label="Main navigation">
       <a href="#crafter">Campaign Crafter</a>
-      <a href="#invite">Invite</a>
+      <a href="#dm-screen">DM Screen</a>
+      <a href="#screenshots">Screenshots</a>
       <a href="features.html">Features</a>
-      <a href="integrations.html">Obsidian</a>
-      <a href="setup-privacy.html">Setup &amp; Privacy</a>
-      <a href="whatsnew.html">What's New</a>
       <a href="faq.html">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download v0.1.6 Preview</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2</a>
   </div>
 </header>
 
 <main>
 <div id="top"></div>
-<section class="hero wrap">
-  <div class="eyebrow">GenesisDM: Fantasy Assistant · v0.1.6 · Wave 1 Tester Preview</div>
-  <h1>The Future of DM Screens Has a <span class="accent">Voice.</span></h1>
-  <p class="lede"><strong>GenesisDM: Fantasy Assistant</strong> is a local-first Windows DM companion for D&amp;D 5e (2024), Daggerheart, and system-agnostic play. Narrate a scene and GenesisDM can use local speech recognition and an Ollama-powered LLM to suggest matching art and music.</p>
-  <div class="hero-ctas">
-    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download the v0.1.6 Preview</a>
-    <a class="btn btn-ghost" href="#pitch">See How It Works</a>
-  </div>
-  <div class="badge-row">
-    <span class="badge">Windows 10 / 11</span>
-    <span class="badge">v0.1.6 preview build</span>
-    <span class="badge">Campaign Crafter returns in v0.2 — Sat 12/12/26</span>
-    <span class="badge">Local AI; optional network features</span>
-  </div>
-  <p class="lede" style="margin:1.4rem auto 0;text-align:center"><strong>Before you download:</strong> Ollama is required for local LLM features and must be installed separately. GenesisDM checks for it and downloads its model, but does not install Ollama. <a href="https://ollama.com/download"><strong>Install Ollama</strong></a> &bull; <a href="setup-privacy.html">Read setup and privacy details</a></p>
 
-  <div class="notice" style="max-width:56rem;margin:1.6rem auto 0;text-align:left">
-    <strong>Campaign Crafter arrives in v0.2 — Saturday, December 12, 2026.</strong> Narrate a scene and it pulls out the NPCs, places and items you mentioned, each tagged with why it matters. Nothing joins your campaign until you confirm it, and what you keep feeds a storyboard that draws its own connections. The tab is greyed out in this build; it unlocks in v0.2.
+<section class="hero hero--split wrap">
+  <div class="hero-copy">
+    <div class="eyebrow">v0.2 · Campaign Crafter is here · Saturday, December 12, 2026</div>
+    <h1>Build the world. <span class="accent">Run it live.</span></h1>
+    <p class="lede"><strong>GenesisDM: Fantasy Assistant</strong> is a local-first Windows DM companion. The new <strong>Campaign Crafter</strong> turns your narration into a living storyboard between sessions; the <strong>DM Screen</strong> runs the live table — narrative, combat, clocks, notes, and the player display — in one window.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2 for Windows</a>
+      <a class="btn btn-ghost" href="#screenshots">See the new UI</a>
+    </div>
+    <div class="badge-row">
+      <span class="badge">Windows 10 / 11</span>
+      <span class="badge">v0.2 · 12/12/26</span>
+      <span class="badge">Local AI via Ollama</span>
+      <span class="badge">125% scaling ready</span>
+    </div>
+    <p class="hero-note"><strong>Before you download:</strong> Ollama is required for local LLM features and must be installed separately. <a href="https://ollama.com/download">Install Ollama</a> &bull; <a href="setup-privacy.html">Setup &amp; privacy</a></p>
   </div>
+  <figure class="hero-shot">
+    <img src="assets/img/screens/narrative.png" alt="GenesisDM v0.2 Narrative tab showing live transcript, suggested and active scene previews, manual override, and session recap." fetchpriority="high">
+    <figcaption><strong>Narrative</strong> — transcript, scene previews, manual override, and recap in one 2×2 workspace.</figcaption>
+  </figure>
 </section>
 
-<section id="pitch" class="wrap">
-  <div class="eyebrow">The Idea</div>
-  <h2>Run your whole world by the sound of your <span class="accent">own voice.</span></h2>
-  <p class="lede">No hotkeys. No alt-tabbing out of the story to hunt for the right track. GenesisDM listens while you narrate and quietly keeps the table's scene, mood, and memory in sync with what you're actually saying.</p>
-  <div class="pitch-grid">
-    <div class="pitch-card">
-      <div class="num">01</div>
-      <h3>Just talk.</h3>
-      <p>Say "a misty, mysterious forest path opens before you," and GenesisDM's local speech engine hears it, pulls out the scene, and brings up matching art and a moody track before you finish the sentence.</p>
-    </div>
-    <div class="pitch-card">
-      <div class="num">02</div>
-      <h3>It remembers so you don't have to.</h3>
-      <p>Every NPC you invent and every thread you open feeds a living world-bible that autonomously updates as the story is told — and carries forward into your next session.</p>
-    </div>
-    <div class="pitch-card">
-      <div class="num">03</div>
-      <h3>The tone follows your words.</h3>
-      <p>Describe a fight and the table turns tense. Describe a tavern and it turns warm. Matches are confidence-scored, so GenesisDM only jumps in when it's sure — never a jarring wrong guess.</p>
-    </div>
-    <div class="pitch-card">
-      <div class="num">04</div>
-      <h3>Yours alone.</h3>
-      <p>Speech transcription and scene extraction both run locally on your PC — no cloud API, no subscription. What's said at your table stays at your table.</p>
-    </div>
+<section id="pillars" class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Two halves of the same table</div>
+    <h2>Build between sessions. Run at the table.</h2>
+    <p class="lede">v0.2 finally joins the campaign builder and the live DM screen into one local-first app.</p>
+  </div>
+
+  <div class="pillar-grid">
+    <article class="pillar pillar--crafter">
+      <div class="pillar-copy">
+        <div class="eyebrow">Campaign Crafter</div>
+        <h3>Your world, extracted as you tell it.</h3>
+        <p>Narrate a scene and the Crafter pulls out the NPCs, factions, locations, creatures, and items you mentioned — each with the “why” that gives it narrative weight.</p>
+        <ul class="pillar-list">
+          <li>Confirm / edit / discard queue — nothing joins the campaign automatically</li>
+          <li>Living storyboard with relationship lines, scenes, and threads</li>
+          <li>Run Sheet and Player Handout exports into your Obsidian vault</li>
+          <li>One locked campaign per board; Save &amp; Switch keeps the work safe</li>
+        </ul>
+        <a class="text-link" href="#crafter">Explore the Campaign Crafter →</a>
+      </div>
+      <figure class="pillar-shot">
+        <img src="assets/img/screens/crafter.png" alt="Campaign Crafter storyboard with confirmed entities, pending extraction queue, profile editor, scenes, and threads." loading="lazy">
+        <figcaption>The Crafter: extraction queue, storyboard, profile, scenes, and threads.</figcaption>
+      </figure>
+    </article>
+
+    <article class="pillar pillar--dm">
+      <div class="pillar-copy">
+        <div class="eyebrow">DM Screen</div>
+        <h3>Every live surface, one window.</h3>
+        <p>Run the session from a screen built for the table: a voice-driven Narrative tab, a field-tested Combat tracker, Clocks, Mechanics, Notes, and a Player Companion that mirrors the scene to phones.</p>
+        <ul class="pillar-list">
+          <li>Initiative high-to-low, active/inactive combatants, inline conditions</li>
+          <li>Clear All with confirmation and one-step Undo</li>
+          <li>Session campaign visible everywhere, including player screens</li>
+          <li>Player Display + phone-first Player Companion</li>
+        </ul>
+        <a class="text-link" href="#dm-screen">Explore the DM Screen →</a>
+      </div>
+      <figure class="pillar-shot">
+        <img src="assets/img/screens/combat.png" alt="GenesisDM v0.2 Combat tab with initiative order, HP controls, inline conditions, Clear All, and combatant log." loading="lazy">
+        <figcaption>Combat: initiative, HP math, inline conditions, Clear All, and the combatant log.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
 <section id="screenshots" class="wrap">
-  <div class="eyebrow">Inside a Session</div>
-  <h2>What it feels like at the table.</h2>
-  <p class="lede">Concept renders built directly from GenesisDM's real interface theme — the trial build's actual look and color palette.</p>
-  <div class="mock-grid">
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="tabbar">
-          <span class="tabchip active">Narrative</span>
-          <span class="tabchip">Combat</span>
-          <span class="tabchip">Mechanics</span>
-          <span class="tabchip">Clocks</span>
-          <span class="tabchip">Notes</span>
-          <span class="tabchip">Crafter</span>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Live Transcript</div>
-          <div class="transcript-line">"...the party pushes deeper, and a misty, mysterious forest path opens before you..."</div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Suggested Match</div>
-          <div class="match-banner">
-            <span class="conf-pill">92%</span>
-            <span>Misty Forest Path — "Wandering Mist" track</span>
-          </div>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Narrative Tab</strong> — live transcript, confidence-scored scene matching, one tap to confirm or override.</div>
-    </div>
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="tabbar">
-          <span class="tabchip">Narrative</span>
-          <span class="tabchip active">Combat</span>
-          <span class="tabchip">Mechanics</span>
-          <span class="tabchip">Clocks</span>
-          <span class="tabchip">Notes</span>
-          <span class="tabchip">Crafter</span>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Combat Tracker</div>
-          <div class="initiative-row"><span>Thane</span><strong>Initiative 18</strong></div>
-          <div class="initiative-row"><span>Enemy 1</span><strong>Initiative 14</strong></div>
-          <div class="initiative-row"><span>Village Elder</span><strong>Friendly NPC</strong></div>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Combat</strong> &mdash; manually entered initiative and role-aware combatant details.</div>
-    </div>
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="phone">
-          <div class="screen">
-            <div class="scene-art">Misty Forest Path</div>
-            <div class="clockbar"><div><span style="width:70%"></span></div><div><span style="width:40%"></span></div><div><span style="width:100%"></span></div></div>
-            <div class="now-playing">♪ Wandering Mist — playing</div>
-          </div>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Player Companion</strong> — the players' own live view: scene, clocks, and combat, synced to a phone in real time.</div>
-    </div>
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="tabbar">
-          <span class="tabchip">Narrative</span>
-          <span class="tabchip">Combat</span>
-          <span class="tabchip">Mechanics</span>
-          <span class="tabchip active">Clocks</span>
-          <span class="tabchip">Notes</span>
-          <span class="tabchip">Crafter</span>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Segmented Clocks</div>
-          <div class="clock-row">
-            <div class="clock-ring" style="--pct:75"><span>Storm Breaks</span></div>
-            <div class="clock-ring" style="--pct:40"><span>Guards Alerted</span></div>
-            <div class="clock-ring" style="--pct:100"><span>Ritual Complete</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Clocks Tab</strong> — Blades-in-the-Dark-style segmented trackers for tension, countdowns, and long-term threats.</div>
-    </div>
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="tabbar">
-          <span class="tabchip">Narrative</span>
-          <span class="tabchip">Combat</span>
-          <span class="tabchip">Mechanics</span>
-          <span class="tabchip">Clocks</span>
-          <span class="tabchip active">Notes</span>
-          <span class="tabchip">Crafter</span>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Your Obsidian Vault</div>
-          <div class="transcript-line">Search: "ashen concord" — 3 notes found</div>
-          <div class="match-banner">
-            <span>[[Varyn Ashcombe]] · linked from 2 other notes</span>
-          </div>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Notes Tab</strong> — search &amp; browse your connected Obsidian vault, click through wikilinks, log the session as you play.</div>
-    </div>
-    <div class="mock-card">
-      <div class="mock-frame">
-        <div class="tabbar">
-          <span class="tabchip">Narrative</span>
-          <span class="tabchip">Combat</span>
-          <span class="tabchip">Mechanics</span>
-          <span class="tabchip">Clocks</span>
-          <span class="tabchip">Notes</span>
-          <span class="tabchip locked" title="Campaign Crafter returns in v0.2 — Saturday, December 12, 2026">Crafter · Coming v0.2</span>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Extraction Queue</div>
-          <div class="crafter-chip"><span class="crafter-tag">NPC</span>Varyn Ashcombe — a smuggler with a debt to the wrong family</div>
-          <div class="crafter-chip"><span class="crafter-tag faction">Faction</span>The Ashen Concord — mercenaries hired to guard the pass</div>
-        </div>
-        <div class="crafter-actions">
-          <span class="btn-ghost btn-sm">Confirm</span>
-          <span class="btn-ghost btn-sm">Edit</span>
-          <span class="btn-ghost btn-sm">Discard</span>
-        </div>
-      </div>
-      <div class="mock-caption"><strong>Campaign Crafter</strong> <span class="wip-badge" style="margin:0 0 0 0.3rem; vertical-align:2px;">COMING IN v0.2</span> — built, locked out of this preview build, back Saturday, December 12, 2026.</div>
-    </div>
+  <div class="section-head">
+    <div class="eyebrow">Inside v0.2</div>
+    <h2>Real screens from the release build.</h2>
+    <p class="lede">No concept renders: these are captures of the v0.2 interface with a demo campaign loaded.</p>
   </div>
-  <p class="mock-note">UI chrome is illustrative, built from the trial build's real theme — not literal screen captures. The forest scene shown is real starter-pack art bundled with the app (Pexels license, Francesco Ungaro). The tactical map is real CC0 art (Kenney, kenney.nl) shown for illustration — not yet part of the starter pack.</p>
+  <div class="shot-grid">
+    <figure class="shot-card shot-card--wide">
+      <img src="assets/img/screens/narrative.png" alt="Narrative tab in the v0.2 DM Screen." loading="lazy">
+      <figcaption><strong>Narrative</strong> — transcript, suggested/active scene, manual override, and DM-only recap in a 2×2 workspace.</figcaption>
+    </figure>
+    <figure class="shot-card">
+      <img src="assets/img/screens/crafter.png" alt="Campaign Crafter storyboard and extraction queue." loading="lazy">
+      <figcaption><strong>Campaign Crafter</strong> — extraction queue, living storyboard, profile, scenes, and threads.</figcaption>
+    </figure>
+    <figure class="shot-card">
+      <img src="assets/img/screens/combat.png" alt="Combat tracker in the v0.2 DM Screen." loading="lazy">
+      <figcaption><strong>Combat</strong> — initiative order, HP math, inline conditions, Clear All, and the combatant log.</figcaption>
+    </figure>
+    <figure class="shot-card shot-card--wide">
+      <img src="assets/img/screens/player-display.png" alt="Player Display showing campaign name, combat order, scene art, and clocks." loading="lazy">
+      <figcaption><strong>Player Display</strong> — the campaign, combat order, scene, and clocks on the players' screen.</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section id="features" class="wrap">
-  <div class="eyebrow">DM Screen</div>
-  <h2>Everything you run a session with.</h2>
-  <div class="feature-groups">
-    <div class="feature-group">
-      <h3>Live Voice &amp; Scene Matching</h3>
-      <ul>
-        <li>Real-time mic capture with fully local Whisper transcription</li>
-        <li>Local LLM scene-descriptor extraction via Ollama — no cloud calls</li>
-        <li>Confidence-scored auto-matching that never swaps on a weak guess</li>
-        <li>Manual override search for picking a scene yourself</li>
-        <li>Enrolled-voice speaker attribution, so cross-talk won't drive the scene</li>
-        <li>Phone-mic-per-player groundwork for pinpoint speaker ID</li>
-        <li>A diagnostic session log reviewing how narration became scenes</li>
-      </ul>
+<section id="pitch" class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">How it works</div>
+    <h2>Your voice is the control surface.</h2>
+    <p class="lede">The Crafter and DM Screen share the same campaign state, so what you build between sessions is already waiting when the table sits down.</p>
+  </div>
+  <div class="pitch-grid">
+    <div class="pitch-card">
+      <div class="num">01</div>
+      <h3>Narrate.</h3>
+      <p>Local Whisper transcribes the table. Ollama extracts the scene, the NPCs, the places, and the threads worth keeping.</p>
     </div>
-    <div class="feature-group">
-      <h3>Every Tab You Need</h3>
-      <ul>
-        <li>Narrative: live transcript, NPC Assist, rolling Session Recap</li>
-        <li>Role-aware Combat initiative and persistent Combatant Log</li>
-        <li>The tactical Map is temporarily hidden while Combat is field-tested</li>
-        <li>Clocks: Blades-in-the-Dark-style segmented trackers</li>
-        <li>Mechanics: freeform house-rules tracker per system</li>
-        <li>Notes: browse/search a connected local Obsidian vault, follow wikilinks, and add manual session logs; Obsidian is optional</li>
-        <li>Obsidian is the supported note destination today; Notion is planned, not available in this build</li>
-        <li>One System dropdown (D&amp;D 5e 2024 / Daggerheart) drives Combat, NPC templates &amp; Mechanics together</li>
-        <li>Global Undo, colorblind-safe palette, adjustable text size</li>
-      </ul>
+    <div class="pitch-card">
+      <div class="num">02</div>
+      <h3>Confirm.</h3>
+      <p>Nothing enters the campaign automatically. Confirm, edit, merge, or discard each extraction, then place it on the storyboard.</p>
     </div>
-    <div class="feature-group">
-      <h3>Player Companion &amp; Room Service</h3>
-      <ul>
-        <li>One-click "Open Room" — no separate server to run</li>
-        <li>Player Companion: a phone-first live mirror of scene, combat &amp; clocks</li>
-        <li>QR-code join plus a live "Players (N)" connected count</li>
-        <li>Pre-session lobby with a waiting-room roster before the main panel opens</li>
-        <li>Player-uploaded avatars shown as their own map token</li>
-        <li>Per-player fog overrides — let a scout see ahead of the party</li>
-        <li>Remote players off your LAN: a one-click Cloudflare Tunnel (recommended, no router setup), or self-hosted WireGuard for full control</li>
-      </ul>
-    </div>
-    <div class="feature-group">
-      <h3>Setup, Preview &amp; Profiles</h3>
-      <ul>
-        <li>Guided first-run setup wizard — every step skippable, nothing re-downloads</li>
-        <li>Local DM profiles remember your last system &amp; accessibility settings</li>
-        <li>No trial clock — the countdown and lock screen are gone in v0.1.6.3, and your saved data is never touched</li>
-        <li>One-click feedback + diagnostic summary, no file uploads required</li>
-        <li>Ships with a starter asset pack, so matching works on first launch</li>
-      </ul>
+    <div class="pitch-card">
+      <div class="num">03</div>
+      <h3>Run.</h3>
+      <p>Open the DM Screen, pick the session campaign, and run the live table with the same world bible behind you.</p>
     </div>
   </div>
 </section>
 
 <section id="crafter" class="crafter-section wrap">
-  <div class="eyebrow">Campaign Crafter</div>
-  <span class="wip-badge">Coming in v0.2 — Saturday, December 12, 2026</span>
-  <h2>Your world, extracted as you tell it.</h2>
-  <p class="crafter-note">Voice-first campaign building: talk through the session and it does the bookkeeping. Arrives in <strong>v0.2</strong> on Saturday, December 12, 2026 — the tab is greyed out in this build. Here's what comes with it:</p>
-  <ul class="crafter-list">
-    <li>Voice-driven entity extraction — NPCs, Factions, Locations, Creatures &amp; Items, each with a "why" that gives it narrative weight</li>
-    <li>Nothing lands automatically — every extraction waits in a queue for your Confirm / Edit / Discard</li>
-    <li>A living storyboard that auto-draws relationship lines between entities that share tags</li>
-    <li>Scenes &amp; Threads — your run-of-show and your throughlines, tracked in one place, session to session</li>
-    <li>One-click Run Sheet export — turn your own worldbuilding into a real session plan</li>
-  </ul>
+  <div class="section-head">
+    <div class="eyebrow">Campaign Crafter</div>
+    <span class="release-badge">Available now in v0.2</span>
+    <h2>Your world, extracted as you tell it.</h2>
+    <p class="lede">Voice-first campaign building: talk through the session and the bookkeeping happens behind you. The Crafter is unlocked in v0.2.</p>
+  </div>
+  <div class="crafter-detail">
+    <div>
+      <h3>What it does</h3>
+      <ul class="crafter-list">
+        <li>Voice-driven extraction for NPCs, factions, locations, creatures, and items — each with a “why” that gives it narrative weight</li>
+        <li>Nothing lands automatically: every extraction waits in a Confirm / Edit / Merge / Discard queue</li>
+        <li>A living storyboard with relationship lines, Scenes, and Threads</li>
+        <li>Run Sheet and Player Handout exports into your Obsidian vault</li>
+        <li>GM-only secrets and player-safe handouts from the same entry</li>
+      </ul>
+    </div>
+    <div class="crafter-facts">
+      <div class="fact"><strong>Between sessions</strong><span>Build the world bible while the last session is still fresh.</span></div>
+      <div class="fact"><strong>One campaign at a time</strong><span>Save &amp; Switch keeps the board and export target locked together.</span></div>
+      <div class="fact"><strong>Obsidian round-trip</strong><span>Import notes, resolve conflicts, and export back into the vault.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dm-screen" class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">DM Screen</div>
+    <h2>Everything you run a live session with.</h2>
+    <p class="lede">The live table: voice-driven scenes, initiative, clocks, rules, notes, and player-facing surfaces — one window, one campaign.</p>
+  </div>
+  <div class="feature-groups">
+    <div class="feature-group">
+      <h3>Narrative &amp; Scene Matching</h3>
+      <ul>
+        <li>Real-time mic capture with local Whisper transcription</li>
+        <li>Ollama scene extraction and confidence-scored art/music matching</li>
+        <li>Suggested and active scenes side by side, with manual override</li>
+        <li>Rolling DM-only session recap</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h3>Combat, Clocks &amp; Mechanics</h3>
+      <ul>
+        <li>Initiative high-to-low, active/inactive, Set Turn Here</li>
+        <li>Max HP before HP, +/− controls, and expression HP math</li>
+        <li>Inline Role and multi-select Conditions</li>
+        <li>Clear All with confirmation and one-step Undo</li>
+        <li>Segmented Clocks and per-system Mechanics</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h3>Notes, Campaigns &amp; Characters</h3>
+      <ul>
+        <li>Browse, search, and follow wikilinks in an Obsidian vault</li>
+        <li>Session campaign visible across DM Tools and the window title</li>
+        <li>Character sheets and player-uploaded avatars</li>
+        <li>Session log, recaps, and character-note filing under one campaign</li>
+      </ul>
+    </div>
+    <div class="feature-group">
+      <h3>Player Companion &amp; Room Service</h3>
+      <ul>
+        <li>One-click room; players join by QR or link — no account</li>
+        <li>Phone-first live mirror of scene, combat order, and clocks</li>
+        <li>Campaign name shown to every player</li>
+        <li>Optional Cloudflare Tunnel or self-hosted WireGuard for remote play</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="wrap">
@@ -295,36 +241,34 @@
       <ul>
         <li>Windows 10 or 11; 8 GB RAM minimum, 16 GB recommended; allow about 6 GB free disk space.</li>
         <li><a href="https://ollama.com/download"><strong>Install Ollama separately</strong></a> for local LLM features. GenesisDM checks for it and downloads its model; it does not install or start Ollama.</li>
-        <li>Internet is needed for first-run model downloads. Budget 10&ndash;20 minutes on a typical connection; slow connections can take longer.</li>
-        <li>Setup steps can be skipped, but AI-dependent features may not work until their local runtime/models are ready. A microphone is optional.</li>
+        <li>Internet is needed for first-run model downloads. Budget 10–20 minutes on a typical connection.</li>
+        <li>Microphone optional; text-only play works.</li>
       </ul>
     </div>
     <div class="feature-group">
-      <h3>Your creative work &amp; network choices</h3>
+      <h3>Your work &amp; network choices</h3>
       <ul>
-        <li>Voice transcription and LLM inference run on this computer with the default local Ollama host; a user-configured remote Ollama host receives prompts sent to that server.</li>
-        <li>Automatic update checks contact GitHub by default; turn them off or check manually in Settings.</li>
-        <li>Feedback opens a Google Form only when you choose Send Feedback. The optional diagnostic summary is copied for you to review and submit.</li>
-        <li>Same-Wi-Fi play stays on your network. Opt-in Cloudflare remote play routes player traffic through Cloudflare; WireGuard is the self-hosted alternative.</li>
-        <li>Obsidian connects to a vault folder you choose. GenesisDM itself does not sync that vault; a separate vault-sync service you configure has its own privacy behavior. GenesisDM writes only inside its app-owned vault folder. Notion is planned, not currently supported.</li>
+        <li>Voice transcription and LLM inference run locally with the default Ollama host.</li>
+        <li>Automatic update checks contact GitHub by default; turn them off in Settings.</li>
+        <li>Obsidian connects to a vault folder you choose; GenesisDM writes only inside its app-owned folder.</li>
+        <li>Remote play is opt-in and disclosed up front.</li>
       </ul>
     </div>
   </div>
   <p class="lede"><a href="setup-privacy.html">Full setup, privacy, and network details</a> &bull; <a href="integrations.html">Obsidian and note integrations</a></p>
 </section>
 
-<section class="wrap">
+<section id="download" class="wrap">
   <div class="download-band">
-    <div class="eyebrow">Wave 1 · v0.1.6</div>
-    <h2>Ready to run a session your table's never seen before?</h2>
-    <p class="lede">Free preview build for Windows. Budget 10&ndash;20 minutes for first-run model downloads. Ollama is required for local LLM features and must be installed separately; GenesisDM does not install it.</p>
-    <p class="lede">Voice transcription and LLM inference run locally with the default local Ollama host. Setup downloads models; optional update checks, feedback, and remote-player networking use the network.</p>
-    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download the v0.1.6 Preview</a>
+    <div class="eyebrow">v0.2 · Saturday, December 12, 2026</div>
+    <h2>The campaign builder and the DM screen, finally one app.</h2>
+    <p class="lede">Free release build for Windows. Budget 10–20 minutes for first-run model downloads. Ollama is required for local LLM features and must be installed separately.</p>
+    <p class="lede">Voice transcription and LLM inference run locally with the default Ollama host. Setup downloads models; optional update checks, feedback, and remote-player networking use the network.</p>
+    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2 for Windows</a>
     <div class="badge-row">
       <span class="badge">Windows 10 / 11</span>
-      <span class="badge">Large Windows download</span>
-      <span class="badge">No trial clock</span>
-      <span class="badge">Campaign Crafter in v0.2 — Sat 12/12/26</span>
+      <span class="badge">Campaign Crafter unlocked</span>
+      <span class="badge">125% scaling ready</span>
       <span class="badge"><a href="faq.html" style="color:inherit">Read the FAQ first →</a></span>
     </div>
   </div>
@@ -344,7 +288,7 @@
       <div class="qr-caption">projectgenesisdm.com</div>
     </div>
     <div class="invite-copy">
-      <textarea id="inviteText" readonly>Hey — I'm testing GenesisDM, a local AI DM screen that reacts to my voice live at the table. Come try the free trial: https://projectgenesisdm.com</textarea>
+      <textarea id="inviteText" readonly>Hey — GenesisDM v0.2.0 is out now. It's a local-first DM screen with a voice-driven Campaign Crafter, live combat, clocks, and a player display. Released December 12, 2026: https://projectgenesisdm.com</textarea>
       <div class="invite-actions">
         <button class="btn btn-primary btn-sm" onclick="copyInvite(this)" type="button">Copy Invite Message</button>
         <span class="copy-status" id="copyStatus"></span>
@@ -356,8 +300,9 @@
 </main>
 
 <footer class="wrap">
+  <p class="footer-note"><strong>Ollama note:</strong> v0.2 uses a local Ollama install for LLM features. A hosted-LLM option is in the works for v0.2.1, so a future release can use those features without installing Ollama.</p>
   <div class="footer-row">
-    <span>© GenesisDM: Fantasy Assistant — Wave 1 Tester Preview</span>
+    <span>© GenesisDM: Fantasy Assistant — v0.2</span>
     <div class="footer-links">
       <a href="setup-privacy.html">Setup &amp; Privacy</a>
       <a href="features.html">Features</a>
@@ -365,7 +310,7 @@
       <a href="whatsnew.html">What's New</a>
       <a href="faq.html">FAQ</a>
       <a href="https://github.com/BlueDunda/genesisdm-releases">GitHub Releases</a>
-      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download</a>
+      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download</a>
     </div>
   </div>
 </footer>

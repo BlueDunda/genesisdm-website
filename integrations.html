@@ -25,24 +25,37 @@
       <a href="setup-privacy.html">Setup &amp; Privacy</a>
       <a href="whatsnew.html">What's New</a>
       <a href="faq.html">FAQ</a>
-      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download</a>
+      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <section class="hero"><div class="eyebrow">Your notes, your vault</div><h1>Bring your campaign notes into the session.</h1><p class="lede">GenesisDM's implemented note-taking integration is Obsidian. Connect a vault folder to browse/search notes, follow wikilinks, and add session logs without switching away from the DM screen. GenesisDM does not provide vault synchronization; any sync from another service is a separate user choice.</p></section>
-  <div class="notice"><strong>Obsidian is optional.</strong> GenesisDM works without a vault. The vault path is selected by you, stored in your local app profile, and is not preconfigured in the trial build. No Obsidian plugin, cloud account, or running Obsidian process is required for vault access.</div>
+  <div class="notice"><strong>Obsidian is optional.</strong> GenesisDM works without a vault. The vault path is selected by you, stored in your local app profile, and is never preconfigured. No Obsidian plugin, cloud account, or running Obsidian process is required for vault access.</div>
 
   <h2>What works with Obsidian today</h2>
   <div class="grid">
     <article class="card"><h3>Browse your campaign vault</h3><p>Search and browse Markdown notes, filter by campaign, follow <code>[[wikilinks]]</code>, open a note in Obsidian, or copy its wikilink. Browsing is read-only; editing your existing notes remains in Obsidian.</p></article>
     <article class="card"><h3>Keep a session log</h3><p>Add manual session-log entries from GenesisDM. Logs are written under the GenesisDM-owned folder in your vault; entries are not automatically generated from your voice.</p></article>
-    <article class="card"><h3>Export GenesisDM-created material</h3><p>Configured Obsidian destinations can receive Campaign Crafter exports, session recaps, and compiled character-sheet notes. Some generated notes are refreshed when their source changes; review the note's generated-content notice before editing inside those generated sections.</p><p><strong>In this preview build:</strong> the Crafter tab is greyed out, so the Crafter export path returns in v0.2 on Saturday, December 12, 2026. Session recaps and character sheets export today.</p></article>
-    <article class="card"><h3>Start a new campaign</h3><p>Create a new top-level campaign folder from the Crafter tab, then confirm a previewed list of three starter notes: a Campaign Bible, a Session Zero checklist, and a Cast note. They are written once and never rewritten, so your own edits survive. Creating that folder is the only thing the app adds outside its own <code>GenesisDM/</code> folder; existing notes are never modified.</p><p><strong>In this preview build:</strong> this lives behind the greyed-out Crafter tab and returns in v0.2 on Saturday, December 12, 2026.</p></article>
+    <article class="card"><h3>Export GenesisDM-created material</h3><p>Configured Obsidian destinations can receive Campaign Crafter exports, session recaps, and compiled character-sheet notes. Some generated notes are refreshed when their source changes; review the note's generated-content notice before editing inside those generated sections.</p><p><strong>In v0.2.0:</strong> the Crafter is unlocked, so storyboard, run-sheet and player-handout exports are live. Session recaps and character sheets export as before.</p></article>
+    <article class="card"><h3>Start a new campaign</h3><p>Create a new top-level campaign folder from the Crafter tab, then confirm a previewed list of three starter notes: a Campaign Bible, a Session Zero checklist, and a Cast note. They are written once and never rewritten, so your own edits survive. Creating that folder is the only thing the app adds outside its own <code>GenesisDM/</code> folder; existing notes are never modified.</p><p><strong>In v0.2.0:</strong> available from the Crafter tab, which is unlocked in this release.</p></article>
   </div>
 
   <h2>Read/write boundary</h2>
   <div class="card"><ul><li>GenesisDM can read Markdown notes in the vault you selected so it can search and display them.</li><li>Writes are constrained to the configured app-owned folder, normally <code>GenesisDM/</code>; the vault write guard rejects paths that escape that folder.</li><li>The integration does not sync your vault to a GenesisDM server. If you separately sync the vault using another product, that product's own privacy and sync behavior applies.</li><li>Review generated-note behavior: session logs append; Campaign Crafter exports preserve content below their marker; compiled character sheets are app-generated and can be replaced when the sheet changes.</li></ul></div>
+
+  <h2>Organizing your existing campaign notes</h2>
+  <div class="card">
+    <p>GenesisDM treats each <strong>top-level folder</strong> in your vault as one campaign, so bringing notes over is a folder move, not an import:</p>
+    <ul>
+      <li>Make one top-level folder per campaign and move each game's notes into it. Any structure inside is fine.</li>
+      <li>Move loose notes out of the vault root &mdash; there they belong to no campaign and won't appear in the campaign filter.</li>
+      <li>Don't nest a campaign inside another campaign; only the top level counts.</li>
+      <li>Hide non-game folders (an archive, reference PDFs) by starting the name with a dot (e.g. <code>.Archive</code>), or exclude them in the app's campaign picker.</li>
+      <li>Connect the vault root (the folder containing <code>.obsidian/</code>); the app reports how many campaigns it found. Then check the Notes tab's campaign filter lists each game.</li>
+    </ul>
+    <p>GenesisDM only writes inside its own <code>GenesisDM/</code> folder; your notes are never modified, moved, or deleted.</p>
+  </div>
 
   <h2>Integration status, without the roadmap blur</h2>
   <div class="grid">
@@ -54,8 +67,9 @@
 </main>
 <footer class="wrap">
   <p class="footer-note">GenesisDM: Fantasy Assistant &mdash; local-first DM tools with explicit integration boundaries.</p>
+  <p class="footer-note"><strong>Ollama note:</strong> v0.2 uses a local Ollama install for LLM features. A hosted-LLM option is in the works for v0.2.1, so a future release can use those features without installing Ollama.</p>
   <div class="footer-row">
-    <span>© GenesisDM: Fantasy Assistant — Wave 1 Tester Preview</span>
+    <span>© GenesisDM: Fantasy Assistant — v0.2</span>
     <div class="footer-links">
       <a href="setup-privacy.html">Setup &amp; Privacy</a>
       <a href="features.html">Features</a>
@@ -63,7 +77,7 @@
       <a href="whatsnew.html">What's New</a>
       <a href="faq.html">FAQ</a>
       <a href="https://github.com/BlueDunda/genesisdm-releases">GitHub Releases</a>
-      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download</a>
+      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download</a>
     </div>
   </div>
 </footer>

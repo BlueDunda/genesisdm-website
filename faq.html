@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ — GenesisDM: Fantasy Assistant</title>
-<meta name="description" content="Honest, realistic expectations for GenesisDM: Fantasy Assistant's Wave 1 v0.1.6 preview build: system requirements, no trial clock, privacy, and known limitations.">
+<meta name="description" content="GenesisDM v0.2 FAQ: Campaign Crafter, DM Screen, requirements, local AI, Windows 125% scaling, privacy, multiplayer, and known limitations.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%231a1f27'/%3E%3Cpath d='M25.5 9.5c3.6 0 6.5 2.9 6.5 6.5 0 3-2 5.5-4.7 6.3.6-1 1-2.2 1-3.5 0-3.6-2.9-6.5-6.5-6.5-.7 0-1.4.1-2 .3 1.2-1.9 3.3-3.1 5.7-3.1z' fill='%23e0b862'/%3E%3Ccircle cx='21' cy='21' r='1.3' fill='%236fbba5'/%3E%3Ccircle cx='18.4' cy='24.6' r='1.05' fill='%236fbba5'/%3E%3Ccircle cx='16.6' cy='28.6' r='0.85' fill='%236fbba5'/%3E%3Cpath d='M24 30.5v9.3c-2.7-2-6.8-2.7-10-2.3V28c3.2-.5 7.3.2 10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M24 30.5v9.3c2.7-2 6.8-2.7 10-2.3V28c-3.2-.5-7.3.2-10 2.5z' fill='%23f4f1ea' stroke='%23c99a3e' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="faq.css">
@@ -33,19 +33,19 @@
       <a href="whatsnew.html">What's New</a>
       <a href="faq.html" aria-current="page">FAQ</a>
     </nav>
-    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download v0.1.6 Preview</a>
+    <a class="btn btn-primary" href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download v0.2</a>
   </div>
 </header>
 
 <main class="wrap wrap--narrow">
   <div class="hero">
-    <div class="eyebrow">Read Before You Install</div>
+    <div class="eyebrow">v0.2 · Saturday, December 12, 2026</div>
     <h1>Frequently Asked Questions</h1>
-    <p class="lede"><strong>GenesisDM: Fantasy Assistant</strong> is an early Windows preview (v0.1.6) for local-first tabletop play. Here is what is implemented, what setup requires, what uses the network, and what is still planned.</p>
+    <p class="lede"><strong>GenesisDM: Fantasy Assistant</strong> is a local-first Windows DM companion. v0.2 unlocks the <strong>Campaign Crafter</strong> and pairs it with the live <strong>DM Screen</strong> — narrative, combat, clocks, notes, and the Player Companion. Here is what is implemented, what setup requires, what uses the network, and what is still limited.</p>
   </div>
 
   <div class="honesty-note">
-    <strong>The short version:</strong> this is a working early preview, not a finished commercial product. Local speech/LLM features require setup; Ollama must be installed separately for local AI. Obsidian vault browsing is available today. Some capabilities remain experimental or planned — the Campaign Crafter in particular is locked in this build and returns as v0.2 on Saturday, December 12, 2026. Read the requirements and privacy boundaries below before installing.
+    <strong>The short version:</strong> v0.2 is a complete release build, not a finished commercial product. The Campaign Crafter is unlocked; local speech and LLM features still require setup, and Ollama must be installed separately for local AI. Obsidian is optional but supported. Read the requirements, privacy boundaries, and known limitations below before installing.
   </div>
 
   <div class="faq-section">
@@ -67,9 +67,31 @@
     </details>
 
     <details>
+      <summary>What is new in v0.2?</summary>
+      <div class="answer">
+        <p><strong>Campaign Crafter is unlocked</strong> and joined to the live DM Screen. v0.2 adds per-campaign storyboards with a confirmation queue, storyboard relationships, Scenes and Threads, Run Sheet and Player Handout exports, and Obsidian round-trip import. On the live side, the Combat tracker now has high-to-low initiative, active/inactive combatants, Set Turn Here, Max HP, expression HP math, inline Role/Conditions, and a confirmed <strong>Clear All</strong> with Undo. The Narrative tab is a 2×2 workspace, the SESSION CAMPAIGN picker is visible across DM Tools, splitter handles are easier to grab, and the packaged app is native at Windows 125% scaling.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does it work on a 1920×1080 laptop at 125% Windows scaling?</summary>
+      <div class="answer">
+        <p><strong>Yes.</strong> The v0.2 executable declares Per-Monitor-V2 DPI awareness and Qt uses fractional scaling instead of rounding it. Windows should render the UI natively at 125% rather than bitmap-stretching the whole window, which keeps text sharper and dragging/resizing smooth. You do not need to change Windows to 100% to match another PC.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What is the difference between the Campaign Crafter and the DM Screen?</summary>
+      <div class="answer">
+        <p>The <strong>Campaign Crafter</strong> is the between-sessions workspace: extract entities from narration, confirm what belongs in the campaign, and build the storyboard, scenes, and threads. The <strong>DM Screen</strong> is the live table: Narrative, Combat, Mechanics, Clocks, Characters, Notes, NPCs, and the player-facing surfaces. They share the same campaign state, so the session opens on the world you built.</p>
+      </div>
+    </details>
+
+    <details>
       <summary>Is Ollama required? Does GenesisDM install it?</summary>
       <div class="answer">
         <p><strong>Ollama is required for GenesisDM's local LLM features</strong>, including AI scene/entity extraction. Ollama is a separate local LLM runtime that you install yourself from <a href="https://ollama.com/download"><strong>https://ollama.com/download</strong></a>. GenesisDM checks whether Ollama is installed and responding, then downloads its configured model if needed; it does not install or update Ollama for you. If you install Ollama while GenesisDM is open, return to the setup step and click <strong>Retry</strong>. If it is installed but not responding, start Ollama and click Retry. You can skip setup, but LLM-dependent features will not be ready until Ollama and its model are available.</p>
+        <p><strong>Hosted option:</strong> a server-backed LLM provider is in the works for <strong>v0.2.1</strong>, so a future release can run the AI features without a local Ollama install. Until then, v0.2 uses local Ollama for LLM features.</p>
       </div>
     </details>
 
@@ -97,7 +119,7 @@
     <details>
       <summary>Is there a trial clock?</summary>
       <div class="answer">
-        <p><strong>No.</strong> The 30-day countdown was removed in v0.1.6.3 — there is no "Trial: N days left" label, no "ending soon" notice, and no lock screen that can stop the app from opening. This preview build simply runs, and your saved data is never deleted. The stored install date is used only to prefill the feedback form's "days used" field.</p>
+        <p><strong>No.</strong> The 30-day countdown was removed in v0.1.6.3 — there is no "Trial: N days left" label, no "ending soon" notice, and no lock screen that can stop the app from opening. This release simply runs, and your saved data is never deleted. The stored install date is used only to prefill the feedback form's "days used" field.</p>
       </div>
     </details>
   </div>
@@ -126,7 +148,7 @@
     <details>
       <summary>Is Campaign Crafter ready to use?</summary>
       <div class="answer">
-        <p>Not in this preview build — the Crafter tab is greyed out. Narrate a scene and it pulls out the NPCs, places and items you mentioned, each tagged with why it matters; nothing joins your campaign until you confirm it, and what you keep feeds a storyboard that draws its own connections. It arrives in <strong>v0.2 on Saturday, December 12, 2026</strong>. Obsidian browsing, session logs, recaps, and character sheets are available today.</p>
+        <p><strong>Yes — it is unlocked in v0.2.</strong> Narrate a scene and it pulls out the NPCs, factions, locations, creatures, and items you mentioned, each tagged with why it matters. Nothing joins the campaign until you confirm, edit, merge, or discard it. Confirmed entries feed a living storyboard with relationship lines, Scenes, and Threads. Run Sheet and Player Handout exports are available from the same board.</p>
       </div>
     </details>
 
@@ -134,8 +156,8 @@
       <summary>What is supported today, planned, or still limited?</summary>
       <div class="answer">
         <ul>
-          <li><strong>Custom asset libraries are supported:</strong> use Settings &rarr; Data &amp; Storage to choose an assets folder; add your own images, music, and maps; tag assets; and rebuild the local search index. The trial ships a small redistributable scene/music starter pack, not creators' paid or personal-use libraries.</li>
-          <li><strong>Obsidian is supported today:</strong> connect a local vault to browse/search notes, follow wikilinks, and add manual session logs. Session recaps, character sheets, and Campaign Crafter exports can be written inside the app-owned vault folder. Notion is planned but not built; other note-service destinations are not currently available.</li>
+          <li><strong>Custom asset libraries are supported:</strong> use Settings &rarr; Data &amp; Storage to choose an assets folder; add your own images, music, and maps; tag assets; and rebuild the local search index. The release ships a small redistributable scene/music starter pack, not creators' paid or personal-use libraries.</li>
+          <li><strong>Obsidian is supported today:</strong> connect a local vault to browse/search notes, follow wikilinks, and add manual session logs. Session recaps, character sheets, Campaign Crafter notes, Run Sheets, and Player Handouts can be written inside the app-owned vault folder. Notion is planned but not built; other note-service destinations are not currently available.</li>
           <li><strong>Ollama is a separate prerequisite</strong> for local LLM features. Install it yourself; GenesisDM checks for it and downloads its model, but does not install or start the runtime.</li>
           <li><strong>Full multi-phone voice</strong> (each player's own phone mic captured with pinpoint speaker attribution) is still waiting on one remaining manual step — a TLS certificate for secure browser microphone access. It works today on a single machine; broader multi-device testing is still in progress.</li>
           <li><strong>Windows SmartScreen</strong> will likely show "Windows protected your PC" on first run, since this build isn't code-signed yet. This is expected — click "More info" → "Run anyway."</li>
@@ -157,22 +179,23 @@
     <details>
       <summary>How do I give feedback or report a bug?</summary>
       <div class="answer">
-        <p>The app has an in-app <strong>Send Feedback</strong> button (always available, not just at trial's end) that opens a short pre-filled form. There's also a <strong>Copy Diagnostic Summary</strong> button that copies a plain-text summary of your most recent session to your clipboard, so you can paste it into the form yourself — no raw logs or file uploads required. There's no separate public bug tracker for this wave; the feedback form is where reports go.</p>
+        <p>The app has an in-app <strong>Send Feedback</strong> button (always available) that opens a short pre-filled form. There's also a <strong>Copy Diagnostic Summary</strong> button that copies a plain-text summary of your most recent session to your clipboard, so you can paste it into the form yourself — no raw logs or file uploads required. There's no separate public bug tracker for this release; the feedback form is where reports go.</p>
       </div>
     </details>
   </div>
 </main>
 
 <footer class="wrap wrap--narrow">
+  <p class="footer-note"><strong>Ollama note:</strong> v0.2 uses a local Ollama install for LLM features. A hosted-LLM option is in the works for v0.2.1, so a future release can use those features without installing Ollama.</p>
   <div class="footer-row">
-    <span>© GenesisDM: Fantasy Assistant — Wave 1 Tester Preview</span>
+    <span>© GenesisDM: Fantasy Assistant — v0.2</span>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="features.html">Features</a>
       <a href="integrations.html">Integrations</a>
       <a href="setup-privacy.html">Setup &amp; Privacy</a>
       <a href="whatsnew.html">What's New</a>
-      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.1.6.3-preview/genesisdm-v0.1.6.3-win64.zip">Download</a>
+      <a href="https://github.com/BlueDunda/genesisdm-releases/releases/download/v0.2.0/genesisdm-v0.2.0-win64.zip">Download</a>
     </div>
   </div>
 </footer>
